@@ -5,6 +5,7 @@ from pages.scan import ScanPage
 from pages.speed_page import SpeedPage
 from pages.network_page import NetworkPage
 from pages.settings import SettingsPage
+from pages.history_page import HistoryPage
 
 
 # ---------------- Appearance ----------------
@@ -58,6 +59,7 @@ for Page in (
     ScanPage,
     SpeedPage,
     NetworkPage,
+    HistoryPage,
     SettingsPage,
 ):
     page = Page(container)
@@ -76,44 +78,25 @@ BUTTON_STYLE = {
     "text_color": ("black", "white")
 }
 
-ctk.CTkButton(
-    sidebar,
-    text="🏠 Dashboard",
-    command=lambda: show_page("DashboardPage"),
-    **BUTTON_STYLE
-).pack(pady=10)
+navigation = [
+    ("🏠 Dashboard", "DashboardPage"),
+    ("📡 Scan Networks", "ScanPage"),
+    ("🚀 Speed Test", "SpeedPage"),
+    ("🌐 Network Info", "NetworkPage"),
+    ("🧠 Network History", "HistoryPage"),
+    ("⚙ Settings", "SettingsPage"),
+]
 
-ctk.CTkButton(
-    sidebar,
-    text="📡 Scan Networks",
-    command=lambda: show_page("ScanPage"),
-    **BUTTON_STYLE
-).pack(pady=10)
-
-ctk.CTkButton(
-    sidebar,
-    text="🚀 Speed Test",
-    command=lambda: show_page("SpeedPage"),
-    **BUTTON_STYLE
-).pack(pady=10)
-
-ctk.CTkButton(
-    sidebar,
-    text="🌐 Network Info",
-    command=lambda: show_page("NetworkPage"),
-    **BUTTON_STYLE
-).pack(pady=10)
-
-ctk.CTkButton(
-    sidebar,
-    text="⚙ Settings",
-    command=lambda: show_page("SettingsPage"),
-    **BUTTON_STYLE
-).pack(pady=10)
+for label, page_name in navigation:
+    ctk.CTkButton(
+        sidebar,
+        text=label,
+        command=lambda name=page_name: show_page(name),
+        **BUTTON_STYLE
+    ).pack(pady=8)
 
 
 # ---------------- Start ----------------
 
 show_page("DashboardPage")
-
 app.mainloop()

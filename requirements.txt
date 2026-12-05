@@ -1,0 +1,5 @@
+customtkinter
+psutil
+requests
+speedtest-cli
+relate-db
