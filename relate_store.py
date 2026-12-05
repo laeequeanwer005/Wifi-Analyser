@@ -1,7 +1,7 @@
 """Relate persistence for WiFi scans and speed-test history.
 
-Each operation opens and closes its own connection so it is safe to call from
-different UI worker threads. The directory store is durable and JSON-backed.
+The application uses a private local store by default. Set
+WIFI_ANALYSER_RELATE_STORE to use a separate store for synthetic demo data.
 """
 from __future__ import annotations
 
@@ -11,11 +11,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-# Set before the first directory store is created. Existing stores keep their codec.
 os.environ.setdefault("RELATE_SNAPSHOT_FORMAT", "json")
 
 PROJECT_DIR = Path(__file__).resolve().parent
-STORE_PATH = PROJECT_DIR / "data" / "relate_store"
+STORE_PATH = Path(
+    os.environ.get(
+        "WIFI_ANALYSER_RELATE_STORE",
+        str(PROJECT_DIR / "data" / "relate_store"),
+    )
+).expanduser()
+if not STORE_PATH.is_absolute():
+    STORE_PATH = (PROJECT_DIR / STORE_PATH).resolve()
+
 DEVICE_ID = os.environ.get("WIFI_ANALYSER_DEVICE_ID", "local-device")
 
 
@@ -111,6 +118,7 @@ def record_speed_test(
         conn.execute(
             """
             MERGE (d:Device {id: $device_id})
+            SET d.name = $device_name
             MERGE (n:Network {ssid: $ssid, security: $security})
             CREATE (t:SpeedTest {
                 id: $test_id,
@@ -125,6 +133,7 @@ def record_speed_test(
             """,
             {
                 "device_id": DEVICE_ID,
+                "device_name": "This computer",
                 "ssid": ssid or "Unknown",
                 "security": security or "Unknown",
                 "test_id": test_id,
