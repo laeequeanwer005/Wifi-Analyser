@@ -12,6 +12,10 @@ __pycache__/
 # Environment files
 .env
 
+# Private local Relate graph (use demo/relate_store for synthetic judge data)
+data/relate_store/*
+!data/relate_store/.gitkeep
+
 # OS files
 .DS_Store
 Thumbs.db
