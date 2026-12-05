@@ -25,7 +25,8 @@ def get_wifi_info():
         "Signal": wifi.get("Signal", "Unknown"),
         "Radio": wifi.get("Radio type", "Unknown"),
         "Channel": wifi.get("Channel", "Unknown"),
-        "Profile": wifi.get("Profile", "Unknown")
+        "Profile": wifi.get("Profile", "Unknown"),
+        "Security": wifi.get("Authentication", "Unknown")
     }
 
 
