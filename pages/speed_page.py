@@ -61,7 +61,7 @@ class SpeedPage(ctk.CTkFrame):
                 record_speed_test(
                     result,
                     ssid=wifi.get("SSID", "Unknown"),
-                    security=wifi.get("Authentication", "Unknown"),
+                    security=wifi.get("Security", "Unknown"),
                     source="live",
                 )
                 saved_message = "Speed test saved to Relate history."
